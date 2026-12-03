@@ -1,6 +1,6 @@
 # Fabric Apps: Save Data from Your App, with Permissions
 
-Video: coming soon on the PBI101 channel.
+Video: https://youtu.be/ueqCxFe_tI8
 
 A report shows numbers. An app can also **save** what a person types: a target, a comment, an approval.
 In this video a small Fabric app (Aurora Pulse, built in [my Fabric Apps guide](https://youtu.be/wNoeba0Glvs)) gets:
