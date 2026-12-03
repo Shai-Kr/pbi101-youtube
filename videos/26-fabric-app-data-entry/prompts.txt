@@ -1,0 +1,11 @@
+The two messages I sent to the coding agent (Claude Code, in the terminal of Visual Studio Code, inside the
+app's project folder). The app before them: Aurora Pulse, a Fabric app that only shows numbers from a semantic model.
+
+1. Add a database, a rule and a card (about 19 minutes of agent work)
+
+This app only shows numbers from my semantic model. I want people to also set a revenue target for each region for 2026, right in the app, and have it saved. Add a database to the app for that. The rules: everyone who is signed in can see all the targets, but only the person who set a target can change it or delete it. Enforce that on the server, not only in the page. Add a card called "Targets by region" under the regions chart: for each region the actual revenue from the model, the target, the percent of target, who set it (only the part of the email before the @), and a box to type a target and save it. When it works, deploy it again and give me the link. Don't open a browser to test it, I'll check it myself.
+
+
+2. A switch that tries to break the rule (about 7 minutes)
+
+It works. Now I want to test the rule itself, not the page. Add a small switch under the targets table called "Test: pretend to be someone else". When it is on, the page shows the box and the buttons on other people's targets too, and it saves new targets under another person's name instead of mine. I want to see the server refuse, and I want to see the server's message on the page. Deploy again. Same as before, don't open a browser.

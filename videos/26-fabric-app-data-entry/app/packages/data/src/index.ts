@@ -1,0 +1,25 @@
+//-----------------------------------------------------------------------
+// <copyright company="Microsoft Corporation">
+//        Copyright (c) Microsoft Corporation.  All rights reserved.
+//        Licensed under the MIT license. See LICENSE file in the project root for full license information.
+// </copyright>
+//-----------------------------------------------------------------------
+
+import { RevenueTarget } from './RevenueTarget.js';
+import type { UniversalAppSchema } from '@rayfin-app/shared';
+
+/**
+ * The app's Rayfin data schema.
+ *
+ * `UniversalAppSchema` in `@rayfin-app/shared` is what makes
+ * `(await getRayfinClient()).data.<Entity>` typed, so keep it in step with `schema`
+ * below: a class registered in `schema` but missing from the shared type is
+ * reachable at runtime and invisible to the compiler.
+ *
+ * Every entity needs explicit access control; anonymous access is refused at
+ * validation time. See the `data-modeling` skill.
+ */
+export type { UniversalAppSchema };
+export { RevenueTarget };
+
+export const schema = [RevenueTarget];
