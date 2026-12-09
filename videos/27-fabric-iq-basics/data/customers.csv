@@ -1,0 +1,121 @@
+CustomerId,CustomerName,Segment,Region,Country,City,JoinedDate
+1001,Wild River Supply,Independent shop,Latin America,Argentina,Bariloche,2019-10-04 00:00:00
+1002,Red Fox Supply,Retail chain,Latin America,Mexico,Monterrey,2021-04-14 00:00:00
+1003,Frost Peak Adventure Shop,Retail chain,Latin America,Chile,Santiago,2022-01-19 00:00:00
+1004,Stone Bridge Outdoor Store,Outfitter,North America,Canada,Vancouver,2019-01-16 00:00:00
+1005,Driftwood Outfitters,Retail chain,Europe,Norway,Oslo,2019-03-12 00:00:00
+1006,Maple Outfitters,Independent shop,Europe,France,Lyon,2022-10-10 00:00:00
+1007,Juniper Expeditions,Online store,Europe,Spain,Barcelona,2023-02-27 00:00:00
+1008,Stone Bridge Outfitters,Online store,North America,United States,Denver,2019-11-11 00:00:00
+1009,Iron Trail Outdoor Store,Online store,Asia Pacific,South Korea,Seoul,2024-09-24 00:00:00
+1010,Lone Pine Trading Co,Online store,North America,United States,Portland,2022-11-09 00:00:00
+1011,Black Bear Outdoor Store,Independent shop,Europe,Austria,Innsbruck,2021-08-26 00:00:00
+1012,Deep Canyon Expeditions,Independent shop,North America,Canada,Toronto,2019-07-06 00:00:00
+1013,Clear Lake Outdoor Store,Outfitter,Latin America,Mexico,Monterrey,2019-11-23 00:00:00
+1014,Frost Peak Gear House,Online store,North America,United States,Denver,2023-06-23 00:00:00
+1015,Harbor Outfitters,Retail chain,Europe,Norway,Oslo,2022-08-08 00:00:00
+1016,Driftwood Trading Co,Online store,North America,Canada,Vancouver,2020-03-03 00:00:00
+1017,Falcon Adventure Shop,Outfitter,North America,Canada,Vancouver,2019-11-06 00:00:00
+1018,Silver Birch Sports,Independent shop,Europe,France,Lyon,2024-09-01 00:00:00
+1019,Glacier Gear House,Retail chain,North America,Canada,Toronto,2020-12-26 00:00:00
+1020,High Meadow Outfitters,Independent shop,Latin America,Peru,Cusco,2022-09-15 00:00:00
+1021,Clear Lake Trading Co,Online store,North America,United States,Denver,2020-02-04 00:00:00
+1022,High Meadow Gear House,Retail chain,North America,Canada,Vancouver,2024-05-13 00:00:00
+1023,Sunrise Gear House,Online store,Latin America,Peru,Cusco,2022-05-27 00:00:00
+1024,Windy Ridge Gear House,Retail chain,Latin America,Peru,Cusco,2019-07-24 00:00:00
+1025,Glacier Outfitters,Independent shop,Asia Pacific,Australia,Melbourne,2023-08-06 00:00:00
+1026,Maple Trading Co,Online store,North America,United States,Portland,2023-12-24 00:00:00
+1027,Cedar Outfitters,Outfitter,Latin America,Mexico,Monterrey,2021-09-22 00:00:00
+1028,Silver Birch Supply,Independent shop,Europe,Spain,Barcelona,2019-11-09 00:00:00
+1029,Sunrise Supply,Online store,Asia Pacific,Australia,Melbourne,2019-12-19 00:00:00
+1030,Eagle Pass Outdoor Store,Independent shop,Asia Pacific,South Korea,Seoul,2023-08-30 00:00:00
+1031,Red Fox Gear House,Online store,Asia Pacific,Australia,Melbourne,2021-09-02 00:00:00
+1032,Morning Star Expeditions,Online store,Europe,Italy,Turin,2021-04-17 00:00:00
+1033,Glacier Trading Co,Retail chain,Europe,Norway,Oslo,2021-06-20 00:00:00
+1034,Maple Expeditions,Independent shop,Europe,Germany,Munich,2023-07-22 00:00:00
+1035,Green Valley Outfitters,Online store,Latin America,Chile,Santiago,2019-06-03 00:00:00
+1036,Juniper Supply,Retail chain,Europe,Norway,Oslo,2022-07-03 00:00:00
+1037,Snowline Trading Co,Retail chain,North America,Canada,Toronto,2022-08-01 00:00:00
+1038,North Fork Adventure Shop,Retail chain,North America,United States,Denver,2022-03-01 00:00:00
+1039,Lone Pine Sports,Independent shop,Europe,Switzerland,Zurich,2022-09-19 00:00:00
+1040,Falcon Outdoor Store,Independent shop,Latin America,Mexico,Monterrey,2021-02-10 00:00:00
+1041,North Fork Sports,Retail chain,Asia Pacific,Japan,Sapporo,2019-03-01 00:00:00
+1042,Black Bear Supply,Outfitter,North America,United States,Denver,2019-05-22 00:00:00
+1043,Frost Peak Trading Co,Retail chain,North America,United States,Boston,2023-10-13 00:00:00
+1044,Clear Lake Sports,Independent shop,Asia Pacific,Japan,Sapporo,2021-07-10 00:00:00
+1045,Blue Heron Expeditions,Retail chain,North America,Canada,Calgary,2022-09-10 00:00:00
+1046,Stone Bridge Sports,Independent shop,North America,Canada,Vancouver,2022-08-22 00:00:00
+1047,Morning Star Gear House,Retail chain,North America,Canada,Vancouver,2021-01-05 00:00:00
+1048,Deep Canyon Trading Co,Retail chain,Latin America,Peru,Cusco,2024-02-10 00:00:00
+1049,Frost Peak Expeditions,Retail chain,Asia Pacific,Japan,Sapporo,2021-01-13 00:00:00
+1050,Falcon Supply,Independent shop,North America,United States,Portland,2022-08-30 00:00:00
+1051,North Fork Supply,Retail chain,Europe,Norway,Oslo,2023-05-17 00:00:00
+1052,Cedar Adventure Shop,Outfitter,North America,United States,Seattle,2023-06-18 00:00:00
+1053,Green Valley Expeditions,Retail chain,Latin America,Argentina,Bariloche,2024-04-21 00:00:00
+1054,High Meadow Supply,Retail chain,North America,Canada,Calgary,2023-01-01 00:00:00
+1055,Cedar Gear House,Independent shop,Europe,Austria,Innsbruck,2023-08-24 00:00:00
+1056,Driftwood Sports,Outfitter,Latin America,Chile,Santiago,2019-09-13 00:00:00
+1057,Stone Bridge Supply,Outfitter,Europe,Germany,Munich,2024-03-24 00:00:00
+1058,Windy Ridge Sports,Independent shop,Europe,Italy,Turin,2024-05-05 00:00:00
+1059,Harbor Trading Co,Outfitter,Europe,Germany,Munich,2021-12-23 00:00:00
+1060,Timberline Trading Co,Outfitter,Europe,Spain,Barcelona,2022-12-26 00:00:00
+1061,Timberline Gear House,Online store,Europe,France,Lyon,2022-09-14 00:00:00
+1062,Windy Ridge Outfitters,Retail chain,Asia Pacific,New Zealand,Queenstown,2022-08-29 00:00:00
+1063,Iron Trail Trading Co,Online store,Asia Pacific,New Zealand,Queenstown,2022-02-09 00:00:00
+1064,Black Bear Expeditions,Online store,Asia Pacific,Australia,Melbourne,2023-04-22 00:00:00
+1065,Wild River Expeditions,Online store,North America,United States,Seattle,2024-01-07 00:00:00
+1066,Iron Trail Gear House,Outfitter,Europe,Switzerland,Zurich,2023-07-14 00:00:00
+1067,Wild River Trading Co,Online store,Europe,Italy,Turin,2023-04-22 00:00:00
+1068,Cedar Trading Co,Retail chain,Europe,Spain,Barcelona,2022-04-27 00:00:00
+1069,Silver Birch Outfitters,Online store,North America,United States,Portland,2020-02-23 00:00:00
+1070,North Fork Expeditions,Retail chain,Europe,Austria,Innsbruck,2021-06-03 00:00:00
+1071,Morning Star Outdoor Store,Retail chain,North America,United States,Boston,2022-07-15 00:00:00
+1072,Silver Birch Adventure Shop,Online store,Latin America,Peru,Cusco,2023-04-04 00:00:00
+1073,Granite Expeditions,Retail chain,North America,Canada,Toronto,2019-09-29 00:00:00
+1074,Red Fox Trading Co,Retail chain,Asia Pacific,Japan,Sapporo,2021-10-23 00:00:00
+1075,Iron Trail Sports,Online store,Europe,France,Lyon,2019-09-26 00:00:00
+1076,Green Valley Trading Co,Online store,North America,Canada,Calgary,2019-03-27 00:00:00
+1077,Iron Trail Outfitters,Online store,North America,United States,Seattle,2023-04-08 00:00:00
+1078,Driftwood Gear House,Independent shop,Asia Pacific,South Korea,Seoul,2024-07-11 00:00:00
+1079,Driftwood Outdoor Store,Retail chain,Europe,France,Lyon,2024-02-10 00:00:00
+1080,Snowline Outdoor Store,Online store,Latin America,Peru,Cusco,2022-09-15 00:00:00
+1081,Eagle Pass Outfitters,Outfitter,North America,United States,Seattle,2022-10-28 00:00:00
+1082,Eagle Pass Sports,Retail chain,Asia Pacific,Australia,Melbourne,2020-03-11 00:00:00
+1083,Lone Pine Gear House,Independent shop,North America,United States,Seattle,2024-05-17 00:00:00
+1084,Green Valley Gear House,Retail chain,Latin America,Argentina,Bariloche,2024-02-19 00:00:00
+1085,Green Valley Outdoor Store,Online store,Europe,Italy,Turin,2024-02-10 00:00:00
+1086,Iron Trail Adventure Shop,Outfitter,North America,Canada,Toronto,2024-05-08 00:00:00
+1087,Driftwood Expeditions,Retail chain,North America,United States,Seattle,2024-01-16 00:00:00
+1088,Sunrise Outfitters,Retail chain,North America,United States,Portland,2021-06-07 00:00:00
+1089,Wild River Adventure Shop,Retail chain,Europe,Austria,Innsbruck,2024-08-21 00:00:00
+1090,Deep Canyon Gear House,Online store,Asia Pacific,Australia,Melbourne,2023-06-25 00:00:00
+1091,Deep Canyon Outdoor Store,Independent shop,Europe,Switzerland,Zurich,2021-07-03 00:00:00
+1092,Old Mill Trading Co,Outfitter,North America,United States,Denver,2023-05-25 00:00:00
+1093,Lone Pine Supply,Online store,Latin America,Peru,Cusco,2024-07-06 00:00:00
+1094,Sunrise Sports,Online store,Latin America,Argentina,Bariloche,2021-01-31 00:00:00
+1095,Red Fox Sports,Independent shop,Asia Pacific,Japan,Sapporo,2023-05-22 00:00:00
+1096,Maple Supply,Retail chain,Asia Pacific,Australia,Melbourne,2020-03-02 00:00:00
+1097,Wild River Outfitters,Outfitter,Latin America,Peru,Cusco,2023-07-19 00:00:00
+1098,Old Mill Adventure Shop,Retail chain,Asia Pacific,Japan,Sapporo,2020-05-15 00:00:00
+1099,Deep Canyon Adventure Shop,Outfitter,North America,Canada,Toronto,2019-03-11 00:00:00
+1100,Granite Outfitters,Outfitter,Asia Pacific,Australia,Melbourne,2024-01-21 00:00:00
+1101,Iron Trail Supply,Retail chain,North America,Canada,Vancouver,2021-08-10 00:00:00
+1102,Clear Lake Outfitters,Outfitter,Europe,France,Lyon,2023-01-09 00:00:00
+1103,Morning Star Sports,Independent shop,Asia Pacific,Australia,Melbourne,2023-05-04 00:00:00
+1104,High Meadow Sports,Retail chain,Europe,Norway,Oslo,2021-10-24 00:00:00
+1105,Blue Heron Adventure Shop,Online store,Europe,Germany,Munich,2022-12-17 00:00:00
+1106,Maple Adventure Shop,Outfitter,Europe,Switzerland,Zurich,2021-02-17 00:00:00
+1107,Windy Ridge Supply,Retail chain,North America,United States,Seattle,2021-03-26 00:00:00
+1108,Open Sky Sports,Online store,Europe,France,Lyon,2020-03-31 00:00:00
+1109,Juniper Trading Co,Independent shop,Asia Pacific,New Zealand,Queenstown,2022-06-07 00:00:00
+1110,Timberline Outdoor Store,Online store,Europe,Norway,Oslo,2020-07-01 00:00:00
+1111,High Meadow Trading Co,Retail chain,Asia Pacific,New Zealand,Queenstown,2024-04-06 00:00:00
+1112,Sunrise Expeditions,Outfitter,Europe,France,Lyon,2020-04-16 00:00:00
+1113,North Fork Outdoor Store,Outfitter,North America,United States,Seattle,2020-01-23 00:00:00
+1114,Open Sky Outdoor Store,Retail chain,Europe,Switzerland,Zurich,2024-11-24 00:00:00
+1115,Wild River Outdoor Store,Outfitter,Latin America,Mexico,Monterrey,2020-03-12 00:00:00
+1116,Harbor Sports,Independent shop,North America,United States,Seattle,2019-06-02 00:00:00
+1117,Sunrise Outdoor Store,Online store,Europe,Italy,Turin,2020-06-29 00:00:00
+1118,Red Fox Adventure Shop,Online store,Europe,Austria,Innsbruck,2020-07-11 00:00:00
+1119,Timberline Supply,Outfitter,Europe,Norway,Oslo,2020-01-02 00:00:00
+1120,High Meadow Expeditions,Outfitter,Europe,France,Lyon,2019-06-29 00:00:00

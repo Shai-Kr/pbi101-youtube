@@ -1,0 +1,14 @@
+1. The prompt to the Ontology agent (Act mode), after the entity type Customer was built by hand:
+
+Add three entity types from the lakehouse AuroraLake: Order from the table orders (key OrderId), Product from the table products (key ProductId), and Shipment from the table shipments (key ShipmentId). Bind all their columns as properties. Then add three relationship types: Customer places Order, Order contains Product, and Shipment delivers Order.
+
+
+2. The question (asked before the rule, after the rule, and to the data agent):
+
+Which VIP customers had a late shipment in November 2026, and which carrier was it?
+
+
+3. The business rule (Overview, Rules, Create rule), linked to the entity types Customer and Order:
+
+Name:        VIP customer
+Definition:  A VIP customer is a Customer whose Orders add up to more than 500,000 dollars of SalesAmount, counting all orders of all time.
