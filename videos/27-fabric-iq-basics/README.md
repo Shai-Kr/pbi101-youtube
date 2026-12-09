@@ -1,6 +1,6 @@
 # What Is Microsoft Fabric IQ? A Beginner's Guide + Real Demo
 
-Video: coming soon on the PBI101 channel.
+Video: https://youtu.be/mV1OPelTtIQ
 
 **Fabric IQ** is the part of Microsoft Fabric where you write down what your business means, so that AI agents stop
 guessing. Its main item is the **ontology** (preview): entity types, properties, relationships and rules, bound to real
