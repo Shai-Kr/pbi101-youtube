@@ -1,6 +1,6 @@
 # Master Claude Duet in 15 Minutes: Full Tutorial + Comparison
 
-Video: coming soon on the PBI101 channel.
+Video: https://youtu.be/-_3bV7lJmdg
 
 **Claude Duet** is Anthropic's proactive agent: an app (web, iPhone, Android, Mac) with its own computer and browser in the
 cloud. It goes through the apps you connected a few times a day, sends a short brief every morning, and messages you
