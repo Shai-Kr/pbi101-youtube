@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Shelf Check"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4e5fc87d-70d2-586d-8670-36c78ae32dac"
+  }
+}

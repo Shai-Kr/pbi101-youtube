@@ -1,0 +1,193 @@
+/// One row per product: what the system expects next to the latest count. Read live from stock.shelf_status.
+table 'Shelf status'
+	lineageTag: 7ee69114-1020-570e-af8a-7f71bb430eda
+
+	/// What the system says should be on the shelf.
+	measure 'Units expected' = SUM('Shelf status'[Expected units])
+		formatString: 0
+		lineageTag: 09bffca9-b65a-55e9-aa81-1d30866099fd
+
+	/// What GPT-6.3 counted in the video.
+	measure 'Units counted' = SUM('Shelf status'[Counted units])
+		formatString: 0
+		lineageTag: 72b7653b-0859-59af-b41d-94f0074fc881
+
+	/// Expected minus counted, only where units are missing.
+	measure 'Units missing' = SUMX('Shelf status', MAX('Shelf status'[Expected units] - COALESCE('Shelf status'[Counted units], 'Shelf status'[Expected units]), 0))
+		formatString: 0
+		lineageTag: e7525155-f3ba-53e0-80c3-4eac3482f0b1
+
+	/// Missing units times the unit price.
+	measure 'Missing value' = SUM('Shelf status'[Missing value amount])
+		formatString: \$#,0
+		lineageTag: 861639b3-df70-52f1-a06e-58fbc3902071
+
+	/// When the latest count was saved.
+	measure 'Last count' = IF(ISBLANK(MAX('Shelf status'[Counted at])), "No count yet", "Counted " & FORMAT(MAX('Shelf status'[Counted at]), "mmm d, hh:nn") & " UTC")
+		lineageTag: 063173b8-44a1-538d-8ded-0963dfc15290
+
+	/// Watched by the page: when it changes, the page reads the warehouse again.
+	measure 'Last change' = MAX('Shelf status'[Counted at])
+		formatString: General Date
+		lineageTag: 159392c5-3f10-58a5-b4bb-6a98e60ba867
+
+		extendedProperty ChangeDetectionMetadata =
+				{
+				  "version": 0,
+				  "refreshInterval": "PT5S"
+				}
+
+	/// The badges drawn on top of the shelf picture.
+	measure 'Shelf picture' =
+			VAR Tiles =
+				CONCATENATEX(
+					'Shelf status',
+					VAR X = ('Shelf status'[Position] - 1) * 141
+					VAR Y = ('Shelf status'[Shelf] - 1) * 192
+					VAR S = 'Shelf status'[Status]
+					VAR Col = SWITCH(S, "Missing", "%23D92D20", "Extra", "%23B54708", "OK", "%23079455", "%236B7280")
+					VAR Txt = SWITCH(S, "Not counted", "?", "OK", FORMAT('Shelf status'[Counted units], "0"), "Extra", FORMAT('Shelf status'[Difference], "0") & " extra", FORMAT('Shelf status'[Counted units], "0") & " of " & FORMAT('Shelf status'[Expected units], "0"))
+					VAR PW = SWITCH(S, "Not counted", 34, "OK", 40, 78)
+					RETURN
+						"<g transform='translate(" & X & "," & Y & ")'>"
+							& IF(S IN { "Missing", "Extra" }, "<rect x='2.5' y='2.5' width='123' height='113' rx='10' fill='" & Col & "' fill-opacity='.16' stroke='" & Col & "' stroke-width='5'/>", "")
+							& "<rect x='" & 120 - PW & "' y='8' width='" & PW & "' height='32' rx='16' fill='" & Col & "'/>"
+							& "<text x='" & 120 - PW / 2 & "' y='31' font-family='Segoe UI' font-size='20' font-weight='700' fill='white' text-anchor='middle'>" & Txt & "</text></g>",
+					""
+				)
+			RETURN
+				"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 833 768'>" & Tiles & "</svg>"
+		lineageTag: 9d76be3e-9d2c-5f3e-846e-6363feef0a6d
+		dataCategory: ImageUrl
+
+	/// The three numbers on the top right.
+	measure 'Numbers picture' =
+			VAR Has = NOT ISBLANK([Units counted])
+			VAR N1 = IF(Has, FORMAT([Units counted], "0") & " of " & FORMAT([Units expected], "0"), "0 of " & FORMAT([Units expected], "0"))
+			VAR N2 = IF(Has, FORMAT([Units missing], "0"), "?")
+			VAR N3 = IF(Has, "$" & FORMAT([Missing value], "#,0"), "?")
+			RETURN
+				"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 372 148'><g font-family='Segoe UI'>"
+					& "<text x='370' y='26' font-size='14' font-weight='600' fill='%237A6A66' text-anchor='end'>" & [Last count] & "</text>"
+					& "<g font-size='13' font-weight='600' fill='%236B7280'><text x='18' y='82'>Units counted</text><text x='172' y='82'>Missing</text><text x='262' y='82'>Missing value</text></g>"
+					& "<g font-size='31' font-weight='700'><text x='18' y='122' fill='%231F2937'>" & N1 & "</text><text x='172' y='122' fill='%23D92D20'>" & N2 & "</text><text x='262' y='122' fill='%23D92D20'>" & N3 & "</text></g></g></svg>"
+		lineageTag: 8f14f8b5-0814-5ff1-aaa6-8113617f3284
+		dataCategory: ImageUrl
+
+	/// The frame of the video where the selected product is clearest.
+	measure 'Moment picture' =
+			VAR Code = SELECTEDVALUE('Shelf status'[Product code])
+			VAR Sec = SELECTEDVALUE('Shelf status'[Video second])
+			VAR Pic = LOOKUPVALUE(Frames[Picture], Frames[Second], INT(COALESCE(Sec, 0)))
+			VAR Ttl = IF(ISBLANK(Code), "The video", SELECTEDVALUE('Shelf status'[Product]))
+			VAR L1 = IF(ISBLANK(Code), "Pick a product above", "Second " & FORMAT(Sec, "0.0") & " of the video")
+			VAR L2 = IF(ISBLANK(Code), "to see its moment", "Counted " & FORMAT([Units counted], "0") & ", expected " & FORMAT([Units expected], "0"))
+			VAR L3 = IF(ISBLANK(Code), "", "Confidence: " & SELECTEDVALUE('Shelf status'[Confidence]))
+			RETURN
+				"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 352 286'>"
+					& "<g font-family='Segoe UI'><text x='0' y='22' font-size='15' font-weight='700' fill='%231F2937'>" & Ttl & "</text>"
+					& "<text x='0' y='52' font-size='13' fill='%234B5563'>" & L1 & "</text><text x='0' y='74' font-size='13' fill='%234B5563'>" & L2 & "</text><text x='0' y='96' font-size='13' fill='%234B5563'>" & L3 & "</text></g>"
+					& "<image x='190' y='0' width='161' height='286' href='data:image/jpeg;base64," & Pic & "'/></svg>"
+		lineageTag: dcaba2ac-c73e-5860-8b82-3bbf2f790cf5
+		dataCategory: ImageUrl
+
+	column 'Product code'
+		dataType: string
+		lineageTag: 8c85f9c0-6b12-5bec-b639-2eba65617334
+		summarizeBy: none
+		sourceColumn: product_code
+
+	column 'Shelf'
+		dataType: int64
+		formatString: 0
+		lineageTag: ee088175-d86b-5fd0-aa6c-ff1c34044715
+		summarizeBy: none
+		sourceColumn: shelf
+
+	column 'Position'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c9ea739-7094-5a0c-9243-cad5b8069877
+		summarizeBy: none
+		sourceColumn: position_from_left
+
+	column 'Product'
+		dataType: string
+		lineageTag: e76f67b1-5253-52b5-b02c-274dd119fa59
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column 'Expected units'
+		dataType: int64
+		formatString: 0
+		lineageTag: ab00ccdb-906e-58d5-9897-01089616cd3f
+		summarizeBy: none
+		sourceColumn: expected_units
+
+	column 'Counted units'
+		dataType: int64
+		formatString: 0
+		lineageTag: 661ee859-74e4-5f79-a42d-bd651f6a9ccd
+		summarizeBy: none
+		sourceColumn: counted_units
+
+	column 'Difference'
+		dataType: int64
+		formatString: 0
+		lineageTag: aaa6c271-70f2-5c6a-988e-5ac67e01441c
+		summarizeBy: none
+		sourceColumn: difference
+
+	column 'Status'
+		dataType: string
+		lineageTag: ff2c0bf9-42a9-5b01-8931-aa36b359a49a
+		summarizeBy: none
+		sourceColumn: status
+
+	column 'Missing value amount'
+		dataType: double
+		formatString: \$#,0
+		lineageTag: d3091ccb-a5a3-5bfe-961e-efa8e93bdacb
+		summarizeBy: none
+		sourceColumn: missing_value
+
+	column 'Video second'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 467a5b26-40e9-56b7-9aca-6755352b2e10
+		summarizeBy: none
+		sourceColumn: video_second
+
+	column 'Confidence'
+		dataType: string
+		lineageTag: 24bb02a8-7fce-58ae-a2d2-64858ee298e6
+		summarizeBy: none
+		sourceColumn: confidence
+
+	column 'Note'
+		dataType: string
+		lineageTag: 6dbcd2d5-be02-52b5-98d9-3a1113bd02d1
+		summarizeBy: none
+		sourceColumn: note
+
+	column 'Count ID'
+		dataType: string
+		lineageTag: 80ba4bcb-71fc-5677-ab19-11deda26f259
+		summarizeBy: none
+		sourceColumn: count_id
+
+	column 'Counted at'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f9910f59-390c-5bb3-b93c-f2143f84844c
+		summarizeBy: none
+		sourceColumn: counted_at
+
+	partition 'Shelf status' = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("YOUR-WAREHOUSE-SQL-ENDPOINT", "YOUR-WAREHOUSE-NAME"),
+				    View = Source{[Schema="stock",Item="shelf_status"]}[Data]
+				in
+				    View
