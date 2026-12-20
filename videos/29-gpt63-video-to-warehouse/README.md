@@ -1,6 +1,6 @@
 # GPT-6.3 + Power BI: a video in, a live report out
 
-Video: coming soon
+Video: https://youtu.be/cSaRh_i1PDA
 
 ChatGPT (GPT-6.3 Astra) is connected to a **Microsoft Fabric Data Warehouse** with MCP. It gets a 10-second video of store
 shelves, counts the products, saves the count in the Warehouse, and a **Power BI** report updates by itself.
